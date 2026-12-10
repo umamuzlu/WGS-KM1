@@ -58,3 +58,9 @@ Connect to the AP and open `http://192.168.4.1` in a browser to upload `.wav` fi
 ## License
 
 This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+
+## Support
+
+If you find this project useful, you can support my work here:
+
+[![Buy Me A Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/umamuzlu)
