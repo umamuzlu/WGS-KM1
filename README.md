@@ -54,3 +54,7 @@ Connect to the AP and open `http://192.168.4.1` in a browser to upload `.wav` fi
 - `WiFi`, `WebServer`, `LittleFS`
 - `U8g2` (`U8G2_SH1106_128X64_NONAME_F_HW_I2C`)
 - ESP32 `driver/i2s.h`, `esp_wifi.h`, `esp_sleep.h`
+
+## License
+
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
