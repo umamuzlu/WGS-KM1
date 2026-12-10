@@ -1,4 +1,4 @@
-# WGS KM-1 — ESP32 Kick Trigger & WAV Sampler
+# WGS KM-1 — ESP32-S3-MINI Kick Trigger & WAV Sampler
 
 A compact piezo-triggered kick sample player with a **1.3" SH1106 OLED** display, **rotary encoder**, **MAX98357A I2S** audio output, **deep sleep / wake** power management, and a built-in **Wi-Fi Access Point WAV manager**.
 
