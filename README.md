@@ -1,11 +1,11 @@
 # WGS KM-1 — ESP32-S3-MINI Kick Trigger & WAV Sampler
 
-A compact piezo-triggered kick sample player with a **1.3" SH1106 OLED** display, **rotary encoder**, **MAX98357A I2S** audio output, **deep sleep / wake** power management, and a built-in **Wi-Fi Access Point WAV manager**.
+A compact piezo-triggered kick sample player with a **1.3" SH1106 OLED** display, **rotary encoder**, **UDA1334A I2S DAC** line-out audio output, **deep sleep / wake** power management, and a built-in **Wi-Fi Access Point WAV manager**.
 
 ## Features
 
 - **Velocity-Sensitive Piezo Triggering:** ADC baseline calibration, peak capture window, retrigger lockout, sensitivity (`Thresh` & `Full Vel`) adjustment, and velocity curve scaling.
-- **I2S Audio Output:** Plays mono or stereo **16-bit PCM WAV** files at **44,100 Hz** (up to ~1s / ~96 KB mono in RAM) with adjustable master output volume (`10%–100%`).
+- **I2S Line-Out Audio:** Plays mono or stereo **16-bit PCM WAV** files at **44,100 Hz** (up to ~1s / ~96 KB mono in RAM) through the **UDA1334A** DAC to a 6.35mm mono line-out jack (for DI box / mixer connection) with adjustable master output volume (`10%–100%`).
 - **OLED Menu & Controls:** Navigate sound selection, sensitivity, volume, AP toggle, and on-device instructions using the rotary encoder.
 - **Built-in Wi-Fi WAV Manager:** Host a local setup AP (`KM1-SETUP`) at `http://192.168.4.1` to upload, list, delete WAV samples, check LittleFS usage, and read instructions from a phone or computer.
 - **Deep Sleep & Wake:** Supports button-hold countdowns for shutdown (`3-2-1` starting at 3s, sleeping at 6s with `BYE`) and wake (`5s` hold).
@@ -15,9 +15,9 @@ A compact piezo-triggered kick sample player with a **1.3" SH1106 OLED** display
 | Function | GPIO | Notes |
 | :--- | :---: | :--- |
 | Piezo ADC | `GPIO1` | 12-bit ADC (`ADC_11db`) |
-| I2S DIN (`MAX98357A`) | `GPIO4` | Audio data out |
-| I2S BCLK (`MAX98357A`) | `GPIO5` | Bit clock |
-| I2S LRCLK (`MAX98357A`) | `GPIO6` | Word select / frame clock |
+| I2S BCLK (`UDA1334A`) | `GPIO4` | Bit clock |
+| I2S DIN (`UDA1334A`) | `GPIO5` | Audio data out |
+| I2S WSEL (`UDA1334A`) | `GPIO6` | Word select / frame clock |
 | OLED SDA | `GPIO8` | I2C data (`1.3" SH1106 128x64`) |
 | OLED SCL | `GPIO9` | I2C clock (`1.3" SH1106 128x64`) |
 | Encoder Button (`SW`) | `GPIO11` | Active LOW, internal pull-up, EXT0 wake |
