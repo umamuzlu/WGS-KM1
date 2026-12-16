@@ -11,11 +11,11 @@
 #include "esp_wifi.h"
 #include "esp_sleep.h"
 
-// Pin definitions (PCB schematic + 1.3" OLED + Rotary Encoder)
+// Pin definitions (PCB schematic + 1.3" OLED + Rotary Encoder + UDA1334A DAC)
 constexpr int PIN_PIEZO_ADC = 1;  // GPIO1 (ADC1_CH0)
-constexpr int PIN_I2S_DIN   = 4;  // GPIO4 -> MAX98357A DIN
-constexpr int PIN_I2S_BCK   = 5;  // GPIO5 -> MAX98357A BCLK
-constexpr int PIN_I2S_LCK   = 6;  // GPIO6 -> MAX98357A LRCLK
+constexpr int PIN_I2S_DIN   = 4;  // GPIO4 -> UDA1334A BCLK
+constexpr int PIN_I2S_BCK   = 5;  // GPIO5 -> UDA1334A DIN
+constexpr int PIN_I2S_LCK   = 6;  // GPIO6 -> UDA1334A WSEL (LRCLK)
 
 constexpr int PIN_OLED_SDA  = 8;  // 1.3" OLED SDA
 constexpr int PIN_OLED_SCL  = 9;  // 1.3" OLED SCL
@@ -1680,8 +1680,8 @@ void audioTask(void* pvParameters) {
         }
       }
       int16_t outS = static_cast<int16_t>(s);
-      outFrame[i * 2]     = outS;
-      outFrame[i * 2 + 1] = outS;
+      outFrame[i * 2]     = outS; // UDA1334A LOUT (mono line-out)
+      outFrame[i * 2 + 1] = outS; // UDA1334A ROUT (unconnected on schematic)
     }
 
     playCursor = cursor;
@@ -1809,3 +1809,4 @@ void loop() {
     updateDisplay();
   }
 }
+```[cite: 6]
